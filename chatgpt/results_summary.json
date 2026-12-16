@@ -1,0 +1,1245 @@
+{
+  "source": {
+    "workbook_name": "MLNN_assignment_data_2026A.xlsx",
+    "records_before_deduplication": 776,
+    "records_after_deduplication": 768,
+    "duplicate_excel_rows_removed": [
+      771,
+      772,
+      773,
+      774,
+      775,
+      776,
+      777,
+      778
+    ],
+    "masked_missing_counts_by_feature": {
+      "Pregnancies": 25,
+      "Glucose": 39,
+      "BloodPressure": 63,
+      "SkinThickness": 227,
+      "Insulin": 410,
+      "BMI": 30,
+      "DiabetesPedigreeFunction": 0,
+      "Age": 2
+    },
+    "outcome_counts": {
+      "negative": 500,
+      "positive": 268
+    }
+  },
+  "random_seed": 571,
+  "preprocessing": {
+    "headers_read_from_excel_row": 2,
+    "training_predictors_preserved_as_loaded": true,
+    "charts_and_missing_counts_use_separate_masked_copy": true,
+    "zero_word_converted_to_numeric_before_clinical_rules": true,
+    "unit_suffixes_parsed": [
+      "mg/dL",
+      "mmHg",
+      "kg/m2",
+      "uU/mL",
+      "\u00b5U/mL",
+      "mU/mL",
+      "mIU/L"
+    ],
+    "numeric_missing_marker_minus_999": "treated as missing",
+    "age_rule": "ages outside 18 through 100 become missing",
+    "zero_rule": "zero BMI, insulin, glucose, skin thickness, and blood pressure become missing",
+    "pipeline_order": [
+      "clinical masking",
+      "missingness flags",
+      "seven-neighbour uniform KNN imputation",
+      "MinMax scaling to 0\u20131"
+    ],
+    "duplicates": "keep first exact occurrence"
+  },
+  "model_weighting": {
+    "class_weights": "none",
+    "sample_weights": "none",
+    "xgboost_scale_pos_weight": 1,
+    "xgboost_n_jobs": 1,
+    "xgboost_nthread": 1,
+    "xgboost_eval_metric": "logloss"
+  },
+  "splits": [
+    {
+      "split": "79_21",
+      "record_counts": {
+        "outer_train": 606,
+        "outer_test": 162,
+        "grid_search_train": 545,
+        "pre_search_training_holdout": 61
+      },
+      "models": {
+        "RandomForest": {
+          "default": {
+            "settings": {
+              "bootstrap": true,
+              "ccp_alpha": 0.0,
+              "class_weight": null,
+              "criterion": "gini",
+              "max_depth": null,
+              "max_features": "sqrt",
+              "max_leaf_nodes": null,
+              "max_samples": null,
+              "min_impurity_decrease": 0.0,
+              "min_samples_leaf": 1,
+              "min_samples_split": 2,
+              "min_weight_fraction_leaf": 0.0,
+              "monotonic_cst": null,
+              "n_estimators": 100,
+              "n_jobs": 1,
+              "oob_score": false,
+              "random_state": 571,
+              "verbose": 0,
+              "warm_start": false
+            },
+            "test_scores": {
+              "f1": 0.6274509803921569,
+              "specificity": 0.8761904761904762,
+              "roc_auc": 0.8389306599832915,
+              "pr_auc_average_precision": 0.7181770688715527,
+              "mcc": 0.4665564881365653,
+              "log_loss": 0.4648450029993367,
+              "recall_sensitivity": 0.5614035087719298,
+              "precision": 0.7111111111111111,
+              "accuracy": 0.7654320987654321,
+              "balanced_accuracy": 0.718796992481203,
+              "confusion_counts": {
+                "tn": 92,
+                "fp": 13,
+                "fn": 25,
+                "tp": 32
+              }
+            },
+            "feature_importance": [
+              {
+                "feature": "Glucose",
+                "importance": 0.22297377632290755
+              },
+              {
+                "feature": "BMI",
+                "importance": 0.13097333557450525
+              },
+              {
+                "feature": "Insulin",
+                "importance": 0.12449756907737647
+              },
+              {
+                "feature": "DiabetesPedigreeFunction",
+                "importance": 0.12110214643923545
+              },
+              {
+                "feature": "Age",
+                "importance": 0.11120058571989347
+              },
+              {
+                "feature": "SkinThickness",
+                "importance": 0.08570870317180375
+              },
+              {
+                "feature": "Pregnancies",
+                "importance": 0.07949318250860758
+              },
+              {
+                "feature": "BloodPressure",
+                "importance": 0.07388851911665993
+              },
+              {
+                "feature": "Insulin_missing",
+                "importance": 0.015357591550732304
+              },
+              {
+                "feature": "SkinThickness_missing",
+                "importance": 0.012425005684923269
+              },
+              {
+                "feature": "BloodPressure_missing",
+                "importance": 0.0071235475302956165
+              },
+              {
+                "feature": "Glucose_missing",
+                "importance": 0.006799394908239156
+              },
+              {
+                "feature": "Pregnancies_missing",
+                "importance": 0.005617116043279393
+              },
+              {
+                "feature": "BMI_missing",
+                "importance": 0.0026760491797113944
+              },
+              {
+                "feature": "Age_missing",
+                "importance": 0.0001634771718294556
+              },
+              {
+                "feature": "DiabetesPedigreeFunction_missing",
+                "importance": 0.0
+              }
+            ],
+            "masked_mistake_breakdown": {
+              "total_mistakes": 38,
+              "by_actual_and_predicted": {
+                "false_positive": 13,
+                "false_negative": 25
+              },
+              "by_age_band": {
+                "18\u201324": 5,
+                "25\u201334": 11,
+                "35\u201344": 10,
+                "45\u201354": 7,
+                "55\u201364": 3,
+                "65\u2013100": 1
+              },
+              "by_missing_predictor_count": {
+                "0": 8,
+                "1\u20132": 25,
+                "3+": 5
+              }
+            }
+          },
+          "tuned": {
+            "settings": {
+              "bootstrap": true,
+              "ccp_alpha": 0.0,
+              "class_weight": null,
+              "criterion": "gini",
+              "max_depth": 8,
+              "max_features": "sqrt",
+              "max_leaf_nodes": null,
+              "max_samples": null,
+              "min_impurity_decrease": 0.0,
+              "min_samples_leaf": 3,
+              "min_samples_split": 2,
+              "min_weight_fraction_leaf": 0.0,
+              "monotonic_cst": null,
+              "n_estimators": 300,
+              "n_jobs": 1,
+              "oob_score": false,
+              "random_state": 571,
+              "verbose": 0,
+              "warm_start": false
+            },
+            "test_scores": {
+              "f1": 0.6019417475728155,
+              "specificity": 0.8571428571428571,
+              "roc_auc": 0.8516290726817043,
+              "pr_auc_average_precision": 0.7291604245613843,
+              "mcc": 0.42468923620204446,
+              "log_loss": 0.4623108778520587,
+              "recall_sensitivity": 0.543859649122807,
+              "precision": 0.6739130434782609,
+              "accuracy": 0.7469135802469136,
+              "balanced_accuracy": 0.7005012531328321,
+              "confusion_counts": {
+                "tn": 90,
+                "fp": 15,
+                "fn": 26,
+                "tp": 31
+              }
+            },
+            "feature_importance": [
+              {
+                "feature": "Glucose",
+                "importance": 0.2767577622418328
+              },
+              {
+                "feature": "BMI",
+                "importance": 0.1424039505113725
+              },
+              {
+                "feature": "Insulin",
+                "importance": 0.1260458904884793
+              },
+              {
+                "feature": "Age",
+                "importance": 0.11026401728081522
+              },
+              {
+                "feature": "DiabetesPedigreeFunction",
+                "importance": 0.10991466799327966
+              },
+              {
+                "feature": "SkinThickness",
+                "importance": 0.08011101422971387
+              },
+              {
+                "feature": "Pregnancies",
+                "importance": 0.07163266283095968
+              },
+              {
+                "feature": "BloodPressure",
+                "importance": 0.05233118415488954
+              },
+              {
+                "feature": "Insulin_missing",
+                "importance": 0.011038943000094368
+              },
+              {
+                "feature": "SkinThickness_missing",
+                "importance": 0.010533940408095317
+              },
+              {
+                "feature": "BloodPressure_missing",
+                "importance": 0.003704752122790273
+              },
+              {
+                "feature": "Glucose_missing",
+                "importance": 0.002970955537652711
+              },
+              {
+                "feature": "BMI_missing",
+                "importance": 0.0014450232739723044
+              },
+              {
+                "feature": "Pregnancies_missing",
+                "importance": 0.0008452359260525707
+              },
+              {
+                "feature": "Age_missing",
+                "importance": 0.0
+              },
+              {
+                "feature": "DiabetesPedigreeFunction_missing",
+                "importance": 0.0
+              }
+            ],
+            "masked_mistake_breakdown": {
+              "total_mistakes": 41,
+              "by_actual_and_predicted": {
+                "false_positive": 15,
+                "false_negative": 26
+              },
+              "by_age_band": {
+                "18\u201324": 6,
+                "25\u201334": 12,
+                "35\u201344": 10,
+                "45\u201354": 8,
+                "55\u201364": 3,
+                "65\u2013100": 1
+              },
+              "by_missing_predictor_count": {
+                "0": 12,
+                "1\u20132": 25,
+                "3+": 4
+              }
+            }
+          },
+          "grid_search": {
+            "selection_metric": "ROC AUC",
+            "folds": 5,
+            "candidate_settings": 8,
+            "best_mean_cv_roc_auc": 0.8269829503335805,
+            "best_settings": {
+              "model__max_depth": 8,
+              "model__min_samples_leaf": 3,
+              "model__n_estimators": 300
+            }
+          }
+        },
+        "XGBoost": {
+          "default": {
+            "settings": {
+              "objective": "binary:logistic",
+              "base_score": null,
+              "booster": null,
+              "callbacks": null,
+              "colsample_bylevel": null,
+              "colsample_bynode": null,
+              "colsample_bytree": null,
+              "device": null,
+              "early_stopping_rounds": null,
+              "enable_categorical": false,
+              "eval_metric": "logloss",
+              "feature_types": null,
+              "feature_weights": null,
+              "gamma": null,
+              "grow_policy": null,
+              "importance_type": null,
+              "interaction_constraints": null,
+              "learning_rate": null,
+              "max_bin": null,
+              "max_cat_threshold": null,
+              "max_cat_to_onehot": null,
+              "max_delta_step": null,
+              "max_depth": null,
+              "max_leaves": null,
+              "min_child_weight": null,
+              "missing": null,
+              "monotone_constraints": null,
+              "multi_strategy": null,
+              "n_estimators": null,
+              "n_jobs": 1,
+              "num_parallel_tree": null,
+              "random_state": 571,
+              "reg_alpha": null,
+              "reg_lambda": null,
+              "sampling_method": null,
+              "scale_pos_weight": null,
+              "subsample": null,
+              "tree_method": null,
+              "validate_parameters": null,
+              "verbosity": null,
+              "nthread": 1
+            },
+            "test_scores": {
+              "f1": 0.5961538461538461,
+              "specificity": 0.8476190476190476,
+              "roc_auc": 0.8043441938178779,
+              "pr_auc_average_precision": 0.6858651457961813,
+              "mcc": 0.4119479652585951,
+              "log_loss": 0.7182260958782659,
+              "recall_sensitivity": 0.543859649122807,
+              "precision": 0.6595744680851063,
+              "accuracy": 0.7407407407407407,
+              "balanced_accuracy": 0.6957393483709273,
+              "confusion_counts": {
+                "tn": 89,
+                "fp": 16,
+                "fn": 26,
+                "tp": 31
+              }
+            },
+            "feature_importance": [
+              {
+                "feature": "Glucose",
+                "importance": 0.18247951567173004
+              },
+              {
+                "feature": "BloodPressure_missing",
+                "importance": 0.12162125110626221
+              },
+              {
+                "feature": "BMI",
+                "importance": 0.10716855525970459
+              },
+              {
+                "feature": "Age",
+                "importance": 0.08130865544080734
+              },
+              {
+                "feature": "Insulin_missing",
+                "importance": 0.0800011083483696
+              },
+              {
+                "feature": "DiabetesPedigreeFunction",
+                "importance": 0.07998163998126984
+              },
+              {
+                "feature": "Pregnancies",
+                "importance": 0.07628151029348373
+              },
+              {
+                "feature": "Insulin",
+                "importance": 0.07519406080245972
+              },
+              {
+                "feature": "SkinThickness_missing",
+                "importance": 0.07385650277137756
+              },
+              {
+                "feature": "SkinThickness",
+                "importance": 0.06502063572406769
+              },
+              {
+                "feature": "BloodPressure",
+                "importance": 0.05708656087517738
+              },
+              {
+                "feature": "Age_missing",
+                "importance": 0.0
+              },
+              {
+                "feature": "DiabetesPedigreeFunction_missing",
+                "importance": 0.0
+              },
+              {
+                "feature": "BMI_missing",
+                "importance": 0.0
+              },
+              {
+                "feature": "Glucose_missing",
+                "importance": 0.0
+              },
+              {
+                "feature": "Pregnancies_missing",
+                "importance": 0.0
+              }
+            ],
+            "masked_mistake_breakdown": {
+              "total_mistakes": 42,
+              "by_actual_and_predicted": {
+                "false_positive": 16,
+                "false_negative": 26
+              },
+              "by_age_band": {
+                "18\u201324": 6,
+                "25\u201334": 12,
+                "35\u201344": 10,
+                "45\u201354": 8,
+                "55\u201364": 4,
+                "65\u2013100": 1
+              },
+              "by_missing_predictor_count": {
+                "0": 11,
+                "1\u20132": 26,
+                "3+": 5
+              }
+            }
+          },
+          "tuned": {
+            "settings": {
+              "objective": "binary:logistic",
+              "base_score": null,
+              "booster": null,
+              "callbacks": null,
+              "colsample_bylevel": null,
+              "colsample_bynode": null,
+              "colsample_bytree": null,
+              "device": null,
+              "early_stopping_rounds": null,
+              "enable_categorical": false,
+              "eval_metric": "logloss",
+              "feature_types": null,
+              "feature_weights": null,
+              "gamma": null,
+              "grow_policy": null,
+              "importance_type": null,
+              "interaction_constraints": null,
+              "learning_rate": 0.03,
+              "max_bin": null,
+              "max_cat_threshold": null,
+              "max_cat_to_onehot": null,
+              "max_delta_step": null,
+              "max_depth": 2,
+              "max_leaves": null,
+              "min_child_weight": null,
+              "missing": null,
+              "monotone_constraints": null,
+              "multi_strategy": null,
+              "n_estimators": 300,
+              "n_jobs": 1,
+              "num_parallel_tree": null,
+              "random_state": 571,
+              "reg_alpha": null,
+              "reg_lambda": null,
+              "sampling_method": null,
+              "scale_pos_weight": null,
+              "subsample": null,
+              "tree_method": null,
+              "validate_parameters": null,
+              "verbosity": null,
+              "nthread": 1
+            },
+            "test_scores": {
+              "f1": 0.64,
+              "specificity": 0.8952380952380953,
+              "roc_auc": 0.8527986633249791,
+              "pr_auc_average_precision": 0.7446795790791236,
+              "mcc": 0.4938554443101839,
+              "log_loss": 0.45355458561573836,
+              "recall_sensitivity": 0.5614035087719298,
+              "precision": 0.7441860465116279,
+              "accuracy": 0.7777777777777778,
+              "balanced_accuracy": 0.7283208020050125,
+              "confusion_counts": {
+                "tn": 94,
+                "fp": 11,
+                "fn": 25,
+                "tp": 32
+              }
+            },
+            "feature_importance": [
+              {
+                "feature": "Glucose",
+                "importance": 0.29507172107696533
+              },
+              {
+                "feature": "BMI",
+                "importance": 0.1652941107749939
+              },
+              {
+                "feature": "Pregnancies",
+                "importance": 0.1263686567544937
+              },
+              {
+                "feature": "Insulin",
+                "importance": 0.10810720920562744
+              },
+              {
+                "feature": "Age",
+                "importance": 0.09519689530134201
+              },
+              {
+                "feature": "DiabetesPedigreeFunction",
+                "importance": 0.07718083262443542
+              },
+              {
+                "feature": "SkinThickness",
+                "importance": 0.05539789795875549
+              },
+              {
+                "feature": "BloodPressure",
+                "importance": 0.03956591337919235
+              },
+              {
+                "feature": "SkinThickness_missing",
+                "importance": 0.03781680017709732
+              },
+              {
+                "feature": "Age_missing",
+                "importance": 0.0
+              },
+              {
+                "feature": "DiabetesPedigreeFunction_missing",
+                "importance": 0.0
+              },
+              {
+                "feature": "BMI_missing",
+                "importance": 0.0
+              },
+              {
+                "feature": "Insulin_missing",
+                "importance": 0.0
+              },
+              {
+                "feature": "BloodPressure_missing",
+                "importance": 0.0
+              },
+              {
+                "feature": "Glucose_missing",
+                "importance": 0.0
+              },
+              {
+                "feature": "Pregnancies_missing",
+                "importance": 0.0
+              }
+            ],
+            "masked_mistake_breakdown": {
+              "total_mistakes": 36,
+              "by_actual_and_predicted": {
+                "false_positive": 11,
+                "false_negative": 25
+              },
+              "by_age_band": {
+                "18\u201324": 6,
+                "25\u201334": 10,
+                "35\u201344": 8,
+                "45\u201354": 7,
+                "55\u201364": 3,
+                "65\u2013100": 1
+              },
+              "by_missing_predictor_count": {
+                "0": 10,
+                "1\u20132": 24,
+                "3+": 2
+              }
+            }
+          },
+          "grid_search": {
+            "selection_metric": "ROC AUC",
+            "folds": 5,
+            "candidate_settings": 8,
+            "best_mean_cv_roc_auc": 0.8371386212008896,
+            "best_settings": {
+              "model__learning_rate": 0.03,
+              "model__max_depth": 2,
+              "model__n_estimators": 300
+            }
+          }
+        }
+      }
+    },
+    {
+      "split": "63_37",
+      "record_counts": {
+        "outer_train": 483,
+        "outer_test": 285,
+        "grid_search_train": 434,
+        "pre_search_training_holdout": 49
+      },
+      "models": {
+        "RandomForest": {
+          "default": {
+            "settings": {
+              "bootstrap": true,
+              "ccp_alpha": 0.0,
+              "class_weight": null,
+              "criterion": "gini",
+              "max_depth": null,
+              "max_features": "sqrt",
+              "max_leaf_nodes": null,
+              "max_samples": null,
+              "min_impurity_decrease": 0.0,
+              "min_samples_leaf": 1,
+              "min_samples_split": 2,
+              "min_weight_fraction_leaf": 0.0,
+              "monotonic_cst": null,
+              "n_estimators": 100,
+              "n_jobs": 1,
+              "oob_score": false,
+              "random_state": 571,
+              "verbose": 0,
+              "warm_start": false
+            },
+            "test_scores": {
+              "f1": 0.5903614457831325,
+              "specificity": 0.9032258064516129,
+              "roc_auc": 0.852204844140328,
+              "pr_auc_average_precision": 0.7494819057690727,
+              "mcc": 0.4470774227747094,
+              "log_loss": 0.4557662702466231,
+              "recall_sensitivity": 0.494949494949495,
+              "precision": 0.7313432835820896,
+              "accuracy": 0.7614035087719299,
+              "balanced_accuracy": 0.6990876507005539,
+              "confusion_counts": {
+                "tn": 168,
+                "fp": 18,
+                "fn": 50,
+                "tp": 49
+              }
+            },
+            "feature_importance": [
+              {
+                "feature": "Glucose",
+                "importance": 0.20788077208828432
+              },
+              {
+                "feature": "BMI",
+                "importance": 0.13057045625591446
+              },
+              {
+                "feature": "Insulin",
+                "importance": 0.12999317007386346
+              },
+              {
+                "feature": "DiabetesPedigreeFunction",
+                "importance": 0.12420185196304362
+              },
+              {
+                "feature": "Age",
+                "importance": 0.11771585442061144
+              },
+              {
+                "feature": "SkinThickness",
+                "importance": 0.0858910501603373
+              },
+              {
+                "feature": "Pregnancies",
+                "importance": 0.07766278275955603
+              },
+              {
+                "feature": "BloodPressure",
+                "importance": 0.07707418370699608
+              },
+              {
+                "feature": "Insulin_missing",
+                "importance": 0.012463686834711515
+              },
+              {
+                "feature": "SkinThickness_missing",
+                "importance": 0.010669835125507367
+              },
+              {
+                "feature": "BloodPressure_missing",
+                "importance": 0.009355933985898492
+              },
+              {
+                "feature": "Glucose_missing",
+                "importance": 0.008433309816465508
+              },
+              {
+                "feature": "Pregnancies_missing",
+                "importance": 0.004447053363836577
+              },
+              {
+                "feature": "BMI_missing",
+                "importance": 0.003138801120513148
+              },
+              {
+                "feature": "Age_missing",
+                "importance": 0.0005012583244606512
+              },
+              {
+                "feature": "DiabetesPedigreeFunction_missing",
+                "importance": 0.0
+              }
+            ],
+            "masked_mistake_breakdown": {
+              "total_mistakes": 68,
+              "by_actual_and_predicted": {
+                "false_positive": 18,
+                "false_negative": 50
+              },
+              "by_age_band": {
+                "18\u201324": 6,
+                "25\u201334": 24,
+                "35\u201344": 23,
+                "45\u201354": 9,
+                "55\u201364": 4,
+                "65\u2013100": 1
+              },
+              "by_missing_predictor_count": {
+                "0": 16,
+                "1\u20132": 47,
+                "3+": 5
+              }
+            }
+          },
+          "tuned": {
+            "settings": {
+              "bootstrap": true,
+              "ccp_alpha": 0.0,
+              "class_weight": null,
+              "criterion": "gini",
+              "max_depth": null,
+              "max_features": "sqrt",
+              "max_leaf_nodes": null,
+              "max_samples": null,
+              "min_impurity_decrease": 0.0,
+              "min_samples_leaf": 3,
+              "min_samples_split": 2,
+              "min_weight_fraction_leaf": 0.0,
+              "monotonic_cst": null,
+              "n_estimators": 300,
+              "n_jobs": 1,
+              "oob_score": false,
+              "random_state": 571,
+              "verbose": 0,
+              "warm_start": false
+            },
+            "test_scores": {
+              "f1": 0.5975609756097561,
+              "specificity": 0.9139784946236559,
+              "roc_auc": 0.868469642663191,
+              "pr_auc_average_precision": 0.7660973684840267,
+              "mcc": 0.46403729665977983,
+              "log_loss": 0.4386242859206972,
+              "recall_sensitivity": 0.494949494949495,
+              "precision": 0.7538461538461538,
+              "accuracy": 0.7684210526315789,
+              "balanced_accuracy": 0.7044639947865754,
+              "confusion_counts": {
+                "tn": 170,
+                "fp": 16,
+                "fn": 50,
+                "tp": 49
+              }
+            },
+            "feature_importance": [
+              {
+                "feature": "Glucose",
+                "importance": 0.25653087595262614
+              },
+              {
+                "feature": "BMI",
+                "importance": 0.14241103675607977
+              },
+              {
+                "feature": "Insulin",
+                "importance": 0.12862953547375344
+              },
+              {
+                "feature": "DiabetesPedigreeFunction",
+                "importance": 0.1196713503653898
+              },
+              {
+                "feature": "Age",
+                "importance": 0.10075246207554671
+              },
+              {
+                "feature": "SkinThickness",
+                "importance": 0.08374485959561241
+              },
+              {
+                "feature": "Pregnancies",
+                "importance": 0.07797337938859686
+              },
+              {
+                "feature": "BloodPressure",
+                "importance": 0.061786681374752274
+              },
+              {
+                "feature": "SkinThickness_missing",
+                "importance": 0.009580591348267378
+              },
+              {
+                "feature": "Insulin_missing",
+                "importance": 0.009263157340074839
+              },
+              {
+                "feature": "BloodPressure_missing",
+                "importance": 0.004088361117459676
+              },
+              {
+                "feature": "Glucose_missing",
+                "importance": 0.0037451691605656047
+              },
+              {
+                "feature": "Pregnancies_missing",
+                "importance": 0.001145142795376215
+              },
+              {
+                "feature": "BMI_missing",
+                "importance": 0.0006773972558989549
+              },
+              {
+                "feature": "Age_missing",
+                "importance": 0.0
+              },
+              {
+                "feature": "DiabetesPedigreeFunction_missing",
+                "importance": 0.0
+              }
+            ],
+            "masked_mistake_breakdown": {
+              "total_mistakes": 66,
+              "by_actual_and_predicted": {
+                "false_positive": 16,
+                "false_negative": 50
+              },
+              "by_age_band": {
+                "18\u201324": 7,
+                "25\u201334": 22,
+                "35\u201344": 21,
+                "45\u201354": 11,
+                "55\u201364": 3,
+                "65\u2013100": 1
+              },
+              "by_missing_predictor_count": {
+                "0": 18,
+                "1\u20132": 43,
+                "3+": 5
+              }
+            }
+          },
+          "grid_search": {
+            "selection_metric": "ROC AUC",
+            "folds": 5,
+            "candidate_settings": 8,
+            "best_mean_cv_roc_auc": 0.7988002263723827,
+            "best_settings": {
+              "model__max_depth": null,
+              "model__min_samples_leaf": 3,
+              "model__n_estimators": 300
+            }
+          }
+        },
+        "XGBoost": {
+          "default": {
+            "settings": {
+              "objective": "binary:logistic",
+              "base_score": null,
+              "booster": null,
+              "callbacks": null,
+              "colsample_bylevel": null,
+              "colsample_bynode": null,
+              "colsample_bytree": null,
+              "device": null,
+              "early_stopping_rounds": null,
+              "enable_categorical": false,
+              "eval_metric": "logloss",
+              "feature_types": null,
+              "feature_weights": null,
+              "gamma": null,
+              "grow_policy": null,
+              "importance_type": null,
+              "interaction_constraints": null,
+              "learning_rate": null,
+              "max_bin": null,
+              "max_cat_threshold": null,
+              "max_cat_to_onehot": null,
+              "max_delta_step": null,
+              "max_depth": null,
+              "max_leaves": null,
+              "min_child_weight": null,
+              "missing": null,
+              "monotone_constraints": null,
+              "multi_strategy": null,
+              "n_estimators": null,
+              "n_jobs": 1,
+              "num_parallel_tree": null,
+              "random_state": 571,
+              "reg_alpha": null,
+              "reg_lambda": null,
+              "sampling_method": null,
+              "scale_pos_weight": null,
+              "subsample": null,
+              "tree_method": null,
+              "validate_parameters": null,
+              "verbosity": null,
+              "nthread": 1
+            },
+            "test_scores": {
+              "f1": 0.6022727272727273,
+              "specificity": 0.8709677419354839,
+              "roc_auc": 0.8294775714130553,
+              "pr_auc_average_precision": 0.713143684034093,
+              "mcc": 0.43567897713931125,
+              "log_loss": 0.6536791420275243,
+              "recall_sensitivity": 0.5353535353535354,
+              "precision": 0.6883116883116883,
+              "accuracy": 0.7543859649122807,
+              "balanced_accuracy": 0.7031606386445096,
+              "confusion_counts": {
+                "tn": 162,
+                "fp": 24,
+                "fn": 46,
+                "tp": 53
+              }
+            },
+            "feature_importance": [
+              {
+                "feature": "BloodPressure_missing",
+                "importance": 0.18333174288272858
+              },
+              {
+                "feature": "Glucose",
+                "importance": 0.1799483299255371
+              },
+              {
+                "feature": "BMI",
+                "importance": 0.09839141368865967
+              },
+              {
+                "feature": "Age",
+                "importance": 0.0835118368268013
+              },
+              {
+                "feature": "Pregnancies",
+                "importance": 0.08000911772251129
+              },
+              {
+                "feature": "DiabetesPedigreeFunction",
+                "importance": 0.07565546780824661
+              },
+              {
+                "feature": "Insulin",
+                "importance": 0.07452048361301422
+              },
+              {
+                "feature": "BloodPressure",
+                "importance": 0.058449894189834595
+              },
+              {
+                "feature": "Insulin_missing",
+                "importance": 0.05621418356895447
+              },
+              {
+                "feature": "SkinThickness",
+                "importance": 0.056174349039793015
+              },
+              {
+                "feature": "SkinThickness_missing",
+                "importance": 0.053793229162693024
+              },
+              {
+                "feature": "Age_missing",
+                "importance": 0.0
+              },
+              {
+                "feature": "DiabetesPedigreeFunction_missing",
+                "importance": 0.0
+              },
+              {
+                "feature": "BMI_missing",
+                "importance": 0.0
+              },
+              {
+                "feature": "Glucose_missing",
+                "importance": 0.0
+              },
+              {
+                "feature": "Pregnancies_missing",
+                "importance": 0.0
+              }
+            ],
+            "masked_mistake_breakdown": {
+              "total_mistakes": 70,
+              "by_actual_and_predicted": {
+                "false_positive": 24,
+                "false_negative": 46
+              },
+              "by_age_band": {
+                "18\u201324": 9,
+                "25\u201334": 24,
+                "35\u201344": 21,
+                "45\u201354": 11,
+                "55\u201364": 3,
+                "65\u2013100": 1
+              },
+              "by_missing_predictor_count": {
+                "0": 22,
+                "1\u20132": 40,
+                "3+": 8
+              }
+            }
+          },
+          "tuned": {
+            "settings": {
+              "objective": "binary:logistic",
+              "base_score": null,
+              "booster": null,
+              "callbacks": null,
+              "colsample_bylevel": null,
+              "colsample_bynode": null,
+              "colsample_bytree": null,
+              "device": null,
+              "early_stopping_rounds": null,
+              "enable_categorical": false,
+              "eval_metric": "logloss",
+              "feature_types": null,
+              "feature_weights": null,
+              "gamma": null,
+              "grow_policy": null,
+              "importance_type": null,
+              "interaction_constraints": null,
+              "learning_rate": 0.03,
+              "max_bin": null,
+              "max_cat_threshold": null,
+              "max_cat_to_onehot": null,
+              "max_delta_step": null,
+              "max_depth": 2,
+              "max_leaves": null,
+              "min_child_weight": null,
+              "missing": null,
+              "monotone_constraints": null,
+              "multi_strategy": null,
+              "n_estimators": 100,
+              "n_jobs": 1,
+              "num_parallel_tree": null,
+              "random_state": 571,
+              "reg_alpha": null,
+              "reg_lambda": null,
+              "sampling_method": null,
+              "scale_pos_weight": null,
+              "subsample": null,
+              "tree_method": null,
+              "validate_parameters": null,
+              "verbosity": null,
+              "nthread": 1
+            },
+            "test_scores": {
+              "f1": 0.5625,
+              "specificity": 0.9139784946236559,
+              "roc_auc": 0.8656457043553818,
+              "pr_auc_average_precision": 0.7633086340311686,
+              "mcc": 0.4278099283863519,
+              "log_loss": 0.4496964846285935,
+              "recall_sensitivity": 0.45454545454545453,
+              "precision": 0.7377049180327869,
+              "accuracy": 0.7543859649122807,
+              "balanced_accuracy": 0.6842619745845552,
+              "confusion_counts": {
+                "tn": 170,
+                "fp": 16,
+                "fn": 54,
+                "tp": 45
+              }
+            },
+            "feature_importance": [
+              {
+                "feature": "Glucose",
+                "importance": 0.32835593819618225
+              },
+              {
+                "feature": "Pregnancies",
+                "importance": 0.17810891568660736
+              },
+              {
+                "feature": "Insulin",
+                "importance": 0.15950976312160492
+              },
+              {
+                "feature": "BMI",
+                "importance": 0.1508157104253769
+              },
+              {
+                "feature": "DiabetesPedigreeFunction",
+                "importance": 0.08486809581518173
+              },
+              {
+                "feature": "Age",
+                "importance": 0.07848190516233444
+              },
+              {
+                "feature": "SkinThickness",
+                "importance": 0.019859714433550835
+              },
+              {
+                "feature": "Age_missing",
+                "importance": 0.0
+              },
+              {
+                "feature": "DiabetesPedigreeFunction_missing",
+                "importance": 0.0
+              },
+              {
+                "feature": "BMI_missing",
+                "importance": 0.0
+              },
+              {
+                "feature": "Insulin_missing",
+                "importance": 0.0
+              },
+              {
+                "feature": "SkinThickness_missing",
+                "importance": 0.0
+              },
+              {
+                "feature": "BloodPressure_missing",
+                "importance": 0.0
+              },
+              {
+                "feature": "Glucose_missing",
+                "importance": 0.0
+              },
+              {
+                "feature": "Pregnancies_missing",
+                "importance": 0.0
+              },
+              {
+                "feature": "BloodPressure",
+                "importance": 0.0
+              }
+            ],
+            "masked_mistake_breakdown": {
+              "total_mistakes": 70,
+              "by_actual_and_predicted": {
+                "false_positive": 16,
+                "false_negative": 54
+              },
+              "by_age_band": {
+                "18\u201324": 10,
+                "25\u201334": 22,
+                "35\u201344": 22,
+                "45\u201354": 11,
+                "55\u201364": 3,
+                "65\u2013100": 1
+              },
+              "by_missing_predictor_count": {
+                "0": 23,
+                "1\u20132": 42,
+                "3+": 5
+              }
+            }
+          },
+          "grid_search": {
+            "selection_metric": "ROC AUC",
+            "folds": 5,
+            "candidate_settings": 8,
+            "best_mean_cv_roc_auc": 0.8092817056081063,
+            "best_settings": {
+              "model__learning_rate": 0.03,
+              "model__max_depth": 2,
+              "model__n_estimators": 100
+            }
+          }
+        }
+      }
+    }
+  ]
+}

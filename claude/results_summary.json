@@ -1,0 +1,1372 @@
+{
+  "79/21 | RF | default": {
+    "f1": 0.6535,
+    "specificity": 0.8952,
+    "accuracy": 0.784,
+    "balanced_accuracy": 0.7371,
+    "precision": 0.75,
+    "recall": 0.5789,
+    "roc_auc": 0.8367,
+    "pr_auc": 0.7149,
+    "mcc": 0.5091,
+    "log_loss": 0.4803,
+    "tn": 94,
+    "fp": 11,
+    "fn": 24,
+    "tp": 33,
+    "settings": {
+      "n_estimators": 100,
+      "max_depth": null,
+      "min_samples_leaf": 1,
+      "class_weight": null,
+      "random_state": 571,
+      "n_jobs": 1
+    },
+    "importances": {
+      "glucose": {
+        "mean_drop_roc_auc": 0.1353,
+        "sd": 0.0364
+      },
+      "bmi": {
+        "mean_drop_roc_auc": 0.0377,
+        "sd": 0.0236
+      },
+      "age": {
+        "mean_drop_roc_auc": 0.0269,
+        "sd": 0.0122
+      },
+      "insulin": {
+        "mean_drop_roc_auc": 0.0157,
+        "sd": 0.0144
+      },
+      "pregnancies": {
+        "mean_drop_roc_auc": 0.0044,
+        "sd": 0.0096
+      },
+      "dpf": {
+        "mean_drop_roc_auc": 0.0037,
+        "sd": 0.0083
+      },
+      "blood_pressure": {
+        "mean_drop_roc_auc": -0.0065,
+        "sd": 0.0072
+      },
+      "skin_thickness": {
+        "mean_drop_roc_auc": -0.0153,
+        "sd": 0.0076
+      }
+    },
+    "mistake_groups_masked": {
+      "FN": {
+        "meaning": "missed diabetic",
+        "n": 24,
+        "median": {
+          "pregnancies": 4.0,
+          "glucose": 132.0,
+          "blood_pressure": 80.0,
+          "skin_thickness": 32.5,
+          "insulin": 140.5,
+          "bmi": 32.0,
+          "dpf": 0.285,
+          "age": 38.0
+        },
+        "blanks": {
+          "pregnancies": 0,
+          "glucose": 1,
+          "blood_pressure": 1,
+          "skin_thickness": 12,
+          "insulin": 18,
+          "bmi": 2,
+          "dpf": 0,
+          "age": 1
+        }
+      },
+      "FP": {
+        "meaning": "wrongly flagged",
+        "n": 11,
+        "median": {
+          "pregnancies": 5.0,
+          "glucose": 136.0,
+          "blood_pressure": 84.0,
+          "skin_thickness": 33.0,
+          "insulin": 387.0,
+          "bmi": 38.85,
+          "dpf": 0.619,
+          "age": 34.0
+        },
+        "blanks": {
+          "pregnancies": 1,
+          "glucose": 0,
+          "blood_pressure": 0,
+          "skin_thickness": 6,
+          "insulin": 8,
+          "bmi": 1,
+          "dpf": 0,
+          "age": 0
+        }
+      },
+      "TP": {
+        "meaning": "caught diabetic",
+        "n": 33,
+        "median": {
+          "pregnancies": 5.0,
+          "glucose": 158.0,
+          "blood_pressure": 79.0,
+          "skin_thickness": 36.0,
+          "insulin": 207.0,
+          "bmi": 37.7,
+          "dpf": 0.455,
+          "age": 40.0
+        },
+        "blanks": {
+          "pregnancies": 1,
+          "glucose": 2,
+          "blood_pressure": 1,
+          "skin_thickness": 10,
+          "insulin": 18,
+          "bmi": 1,
+          "dpf": 0,
+          "age": 0
+        }
+      },
+      "TN": {
+        "meaning": "correct negative",
+        "n": 94,
+        "median": {
+          "pregnancies": 2.0,
+          "glucose": 100.0,
+          "blood_pressure": 68.0,
+          "skin_thickness": 23.5,
+          "insulin": 95.0,
+          "bmi": 30.0,
+          "dpf": 0.35,
+          "age": 25.0
+        },
+        "blanks": {
+          "pregnancies": 0,
+          "glucose": 1,
+          "blood_pressure": 8,
+          "skin_thickness": 22,
+          "insulin": 43,
+          "bmi": 4,
+          "dpf": 0,
+          "age": 0
+        }
+      }
+    },
+    "run": {
+      "cut": "79/21",
+      "model": "RF",
+      "setting": "default"
+    }
+  },
+  "79/21 | RF | tuned": {
+    "f1": 0.64,
+    "specificity": 0.8952,
+    "accuracy": 0.7778,
+    "balanced_accuracy": 0.7283,
+    "precision": 0.7442,
+    "recall": 0.5614,
+    "roc_auc": 0.8528,
+    "pr_auc": 0.7312,
+    "mcc": 0.4939,
+    "log_loss": 0.4654,
+    "tn": 94,
+    "fp": 11,
+    "fn": 25,
+    "tp": 32,
+    "settings": {
+      "n_estimators": 200,
+      "max_depth": null,
+      "min_samples_leaf": 4,
+      "class_weight": null,
+      "random_state": 571,
+      "n_jobs": 1,
+      "grid_search": {
+        "cv_roc_auc": 0.8291,
+        "cv_balanced_accuracy": 0.6972
+      }
+    },
+    "importances": {
+      "glucose": {
+        "mean_drop_roc_auc": 0.1391,
+        "sd": 0.0355
+      },
+      "bmi": {
+        "mean_drop_roc_auc": 0.0429,
+        "sd": 0.0224
+      },
+      "age": {
+        "mean_drop_roc_auc": 0.0309,
+        "sd": 0.01
+      },
+      "insulin": {
+        "mean_drop_roc_auc": 0.0121,
+        "sd": 0.0095
+      },
+      "pregnancies": {
+        "mean_drop_roc_auc": 0.0085,
+        "sd": 0.0069
+      },
+      "skin_thickness": {
+        "mean_drop_roc_auc": 0.0045,
+        "sd": 0.0073
+      },
+      "dpf": {
+        "mean_drop_roc_auc": 0.0006,
+        "sd": 0.007
+      },
+      "blood_pressure": {
+        "mean_drop_roc_auc": -0.0007,
+        "sd": 0.0057
+      }
+    },
+    "mistake_groups_masked": {
+      "FN": {
+        "meaning": "missed diabetic",
+        "n": 25,
+        "median": {
+          "pregnancies": 4.0,
+          "glucose": 133.0,
+          "blood_pressure": 73.0,
+          "skin_thickness": 32.0,
+          "insulin": 137.5,
+          "bmi": 32.0,
+          "dpf": 0.293,
+          "age": 39.0
+        },
+        "blanks": {
+          "pregnancies": 0,
+          "glucose": 2,
+          "blood_pressure": 1,
+          "skin_thickness": 14,
+          "insulin": 19,
+          "bmi": 2,
+          "dpf": 0,
+          "age": 1
+        }
+      },
+      "FP": {
+        "meaning": "wrongly flagged",
+        "n": 11,
+        "median": {
+          "pregnancies": 5.5,
+          "glucose": 147.0,
+          "blood_pressure": 84.0,
+          "skin_thickness": 41.0,
+          "insulin": 293.0,
+          "bmi": 40.0,
+          "dpf": 0.619,
+          "age": 34.0
+        },
+        "blanks": {
+          "pregnancies": 1,
+          "glucose": 0,
+          "blood_pressure": 0,
+          "skin_thickness": 4,
+          "insulin": 6,
+          "bmi": 0,
+          "dpf": 0,
+          "age": 0
+        }
+      },
+      "TP": {
+        "meaning": "caught diabetic",
+        "n": 32,
+        "median": {
+          "pregnancies": 5.0,
+          "glucose": 158.0,
+          "blood_pressure": 82.0,
+          "skin_thickness": 36.0,
+          "insulin": 207.0,
+          "bmi": 37.6,
+          "dpf": 0.453,
+          "age": 39.5
+        },
+        "blanks": {
+          "pregnancies": 1,
+          "glucose": 1,
+          "blood_pressure": 1,
+          "skin_thickness": 8,
+          "insulin": 17,
+          "bmi": 1,
+          "dpf": 0,
+          "age": 0
+        }
+      },
+      "TN": {
+        "meaning": "correct negative",
+        "n": 94,
+        "median": {
+          "pregnancies": 2.0,
+          "glucose": 100.0,
+          "blood_pressure": 68.0,
+          "skin_thickness": 23.0,
+          "insulin": 94.0,
+          "bmi": 29.9,
+          "dpf": 0.3415,
+          "age": 25.0
+        },
+        "blanks": {
+          "pregnancies": 0,
+          "glucose": 1,
+          "blood_pressure": 8,
+          "skin_thickness": 24,
+          "insulin": 45,
+          "bmi": 5,
+          "dpf": 0,
+          "age": 0
+        }
+      }
+    },
+    "run": {
+      "cut": "79/21",
+      "model": "RF",
+      "setting": "tuned"
+    }
+  },
+  "79/21 | XGB | default": {
+    "f1": 0.6019,
+    "specificity": 0.8571,
+    "accuracy": 0.7469,
+    "balanced_accuracy": 0.7005,
+    "precision": 0.6739,
+    "recall": 0.5439,
+    "roc_auc": 0.8022,
+    "pr_auc": 0.6938,
+    "mcc": 0.4247,
+    "log_loss": 0.697,
+    "tn": 90,
+    "fp": 15,
+    "fn": 26,
+    "tp": 31,
+    "settings": {
+      "n_estimators": "xgboost default",
+      "max_depth": "xgboost default",
+      "learning_rate": "xgboost default",
+      "scale_pos_weight": 1.0,
+      "eval_metric": "logloss",
+      "random_state": 571,
+      "n_jobs": 1,
+      "nthread": 1
+    },
+    "importances": {
+      "glucose": {
+        "mean_drop_roc_auc": 0.157,
+        "sd": 0.0399
+      },
+      "bmi": {
+        "mean_drop_roc_auc": 0.0401,
+        "sd": 0.024
+      },
+      "pregnancies": {
+        "mean_drop_roc_auc": 0.0199,
+        "sd": 0.0178
+      },
+      "insulin": {
+        "mean_drop_roc_auc": 0.0122,
+        "sd": 0.0092
+      },
+      "dpf": {
+        "mean_drop_roc_auc": 0.0061,
+        "sd": 0.0096
+      },
+      "age": {
+        "mean_drop_roc_auc": 0.0042,
+        "sd": 0.0131
+      },
+      "skin_thickness": {
+        "mean_drop_roc_auc": 0.0035,
+        "sd": 0.0085
+      },
+      "blood_pressure": {
+        "mean_drop_roc_auc": -0.0148,
+        "sd": 0.0096
+      }
+    },
+    "mistake_groups_masked": {
+      "FN": {
+        "meaning": "missed diabetic",
+        "n": 26,
+        "median": {
+          "pregnancies": 4.0,
+          "glucose": 134.0,
+          "blood_pressure": 80.0,
+          "skin_thickness": 32.5,
+          "insulin": 140.0,
+          "bmi": 32.0,
+          "dpf": 0.285,
+          "age": 40.0
+        },
+        "blanks": {
+          "pregnancies": 0,
+          "glucose": 1,
+          "blood_pressure": 1,
+          "skin_thickness": 14,
+          "insulin": 19,
+          "bmi": 2,
+          "dpf": 0,
+          "age": 1
+        }
+      },
+      "FP": {
+        "meaning": "wrongly flagged",
+        "n": 15,
+        "median": {
+          "pregnancies": 4.5,
+          "glucose": 127.0,
+          "blood_pressure": 76.0,
+          "skin_thickness": 32.0,
+          "insulin": 155.0,
+          "bmi": 37.6,
+          "dpf": 0.598,
+          "age": 34.0
+        },
+        "blanks": {
+          "pregnancies": 1,
+          "glucose": 0,
+          "blood_pressure": 0,
+          "skin_thickness": 6,
+          "insulin": 10,
+          "bmi": 0,
+          "dpf": 0,
+          "age": 0
+        }
+      },
+      "TP": {
+        "meaning": "caught diabetic",
+        "n": 31,
+        "median": {
+          "pregnancies": 5.0,
+          "glucose": 158.0,
+          "blood_pressure": 77.0,
+          "skin_thickness": 36.0,
+          "insulin": 215.0,
+          "bmi": 37.7,
+          "dpf": 0.451,
+          "age": 39.0
+        },
+        "blanks": {
+          "pregnancies": 1,
+          "glucose": 2,
+          "blood_pressure": 1,
+          "skin_thickness": 8,
+          "insulin": 17,
+          "bmi": 1,
+          "dpf": 0,
+          "age": 0
+        }
+      },
+      "TN": {
+        "meaning": "correct negative",
+        "n": 90,
+        "median": {
+          "pregnancies": 2.0,
+          "glucose": 100.0,
+          "blood_pressure": 68.0,
+          "skin_thickness": 23.0,
+          "insulin": 94.0,
+          "bmi": 29.9,
+          "dpf": 0.3415,
+          "age": 25.0
+        },
+        "blanks": {
+          "pregnancies": 0,
+          "glucose": 1,
+          "blood_pressure": 8,
+          "skin_thickness": 22,
+          "insulin": 41,
+          "bmi": 5,
+          "dpf": 0,
+          "age": 0
+        }
+      }
+    },
+    "run": {
+      "cut": "79/21",
+      "model": "XGB",
+      "setting": "default"
+    }
+  },
+  "79/21 | XGB | tuned": {
+    "f1": 0.6078,
+    "specificity": 0.8667,
+    "accuracy": 0.7531,
+    "balanced_accuracy": 0.7053,
+    "precision": 0.6889,
+    "recall": 0.5439,
+    "roc_auc": 0.8254,
+    "pr_auc": 0.716,
+    "mcc": 0.4377,
+    "log_loss": 0.4978,
+    "tn": 91,
+    "fp": 14,
+    "fn": 26,
+    "tp": 31,
+    "settings": {
+      "n_estimators": 200,
+      "max_depth": 3,
+      "learning_rate": 0.05,
+      "scale_pos_weight": 1.0,
+      "eval_metric": "logloss",
+      "random_state": 571,
+      "n_jobs": 1,
+      "nthread": 1,
+      "grid_search": {
+        "cv_roc_auc": 0.8209,
+        "cv_balanced_accuracy": 0.7106
+      }
+    },
+    "importances": {
+      "glucose": {
+        "mean_drop_roc_auc": 0.1635,
+        "sd": 0.0357
+      },
+      "bmi": {
+        "mean_drop_roc_auc": 0.0612,
+        "sd": 0.0298
+      },
+      "pregnancies": {
+        "mean_drop_roc_auc": 0.0179,
+        "sd": 0.0124
+      },
+      "insulin": {
+        "mean_drop_roc_auc": 0.0098,
+        "sd": 0.0088
+      },
+      "dpf": {
+        "mean_drop_roc_auc": 0.0054,
+        "sd": 0.0107
+      },
+      "skin_thickness": {
+        "mean_drop_roc_auc": 0.0052,
+        "sd": 0.0054
+      },
+      "age": {
+        "mean_drop_roc_auc": 0.0043,
+        "sd": 0.0095
+      },
+      "blood_pressure": {
+        "mean_drop_roc_auc": -0.0046,
+        "sd": 0.0065
+      }
+    },
+    "mistake_groups_masked": {
+      "FN": {
+        "meaning": "missed diabetic",
+        "n": 26,
+        "median": {
+          "pregnancies": 4.0,
+          "glucose": 134.0,
+          "blood_pressure": 72.0,
+          "skin_thickness": 35.0,
+          "insulin": 154.0,
+          "bmi": 32.5,
+          "dpf": 0.2855,
+          "age": 38.0
+        },
+        "blanks": {
+          "pregnancies": 0,
+          "glucose": 1,
+          "blood_pressure": 1,
+          "skin_thickness": 13,
+          "insulin": 18,
+          "bmi": 1,
+          "dpf": 0,
+          "age": 1
+        }
+      },
+      "FP": {
+        "meaning": "wrongly flagged",
+        "n": 14,
+        "median": {
+          "pregnancies": 4.0,
+          "glucose": 127.0,
+          "blood_pressure": 84.0,
+          "skin_thickness": 34.5,
+          "insulin": 264.0,
+          "bmi": 39.3,
+          "dpf": 0.5355,
+          "age": 30.0
+        },
+        "blanks": {
+          "pregnancies": 1,
+          "glucose": 0,
+          "blood_pressure": 1,
+          "skin_thickness": 6,
+          "insulin": 8,
+          "bmi": 1,
+          "dpf": 0,
+          "age": 0
+        }
+      },
+      "TP": {
+        "meaning": "caught diabetic",
+        "n": 31,
+        "median": {
+          "pregnancies": 5.0,
+          "glucose": 158.0,
+          "blood_pressure": 82.0,
+          "skin_thickness": 34.5,
+          "insulin": 207.0,
+          "bmi": 36.6,
+          "dpf": 0.451,
+          "age": 41.0
+        },
+        "blanks": {
+          "pregnancies": 1,
+          "glucose": 2,
+          "blood_pressure": 1,
+          "skin_thickness": 9,
+          "insulin": 18,
+          "bmi": 2,
+          "dpf": 0,
+          "age": 0
+        }
+      },
+      "TN": {
+        "meaning": "correct negative",
+        "n": 91,
+        "median": {
+          "pregnancies": 2.0,
+          "glucose": 100.0,
+          "blood_pressure": 68.0,
+          "skin_thickness": 23.0,
+          "insulin": 94.0,
+          "bmi": 29.8,
+          "dpf": 0.343,
+          "age": 25.0
+        },
+        "blanks": {
+          "pregnancies": 0,
+          "glucose": 1,
+          "blood_pressure": 7,
+          "skin_thickness": 22,
+          "insulin": 43,
+          "bmi": 4,
+          "dpf": 0,
+          "age": 0
+        }
+      }
+    },
+    "run": {
+      "cut": "79/21",
+      "model": "XGB",
+      "setting": "tuned"
+    }
+  },
+  "63/37 | RF | default": {
+    "f1": 0.6374,
+    "specificity": 0.8656,
+    "accuracy": 0.7684,
+    "balanced_accuracy": 0.7257,
+    "precision": 0.6988,
+    "recall": 0.5859,
+    "roc_auc": 0.8587,
+    "pr_auc": 0.7457,
+    "mcc": 0.4731,
+    "log_loss": 0.4458,
+    "tn": 161,
+    "fp": 25,
+    "fn": 41,
+    "tp": 58,
+    "settings": {
+      "n_estimators": 100,
+      "max_depth": null,
+      "min_samples_leaf": 1,
+      "class_weight": null,
+      "random_state": 571,
+      "n_jobs": 1
+    },
+    "importances": {
+      "glucose": {
+        "mean_drop_roc_auc": 0.1415,
+        "sd": 0.016
+      },
+      "bmi": {
+        "mean_drop_roc_auc": 0.0492,
+        "sd": 0.0113
+      },
+      "age": {
+        "mean_drop_roc_auc": 0.0299,
+        "sd": 0.0082
+      },
+      "insulin": {
+        "mean_drop_roc_auc": 0.0132,
+        "sd": 0.0115
+      },
+      "skin_thickness": {
+        "mean_drop_roc_auc": 0.0078,
+        "sd": 0.0061
+      },
+      "pregnancies": {
+        "mean_drop_roc_auc": 0.0074,
+        "sd": 0.0081
+      },
+      "dpf": {
+        "mean_drop_roc_auc": 0.0068,
+        "sd": 0.0066
+      },
+      "blood_pressure": {
+        "mean_drop_roc_auc": 0.0007,
+        "sd": 0.0044
+      }
+    },
+    "mistake_groups_masked": {
+      "FN": {
+        "meaning": "missed diabetic",
+        "n": 41,
+        "median": {
+          "pregnancies": 3.0,
+          "glucose": 124.0,
+          "blood_pressure": 75.0,
+          "skin_thickness": 32.0,
+          "insulin": 176.0,
+          "bmi": 32.9,
+          "dpf": 0.335,
+          "age": 31.5
+        },
+        "blanks": {
+          "pregnancies": 1,
+          "glucose": 2,
+          "blood_pressure": 3,
+          "skin_thickness": 14,
+          "insulin": 24,
+          "bmi": 1,
+          "dpf": 0,
+          "age": 1
+        }
+      },
+      "FP": {
+        "meaning": "wrongly flagged",
+        "n": 25,
+        "median": {
+          "pregnancies": 6.0,
+          "glucose": 131.0,
+          "blood_pressure": 78.0,
+          "skin_thickness": 30.5,
+          "insulin": 293.0,
+          "bmi": 34.5,
+          "dpf": 0.546,
+          "age": 34.0
+        },
+        "blanks": {
+          "pregnancies": 2,
+          "glucose": 1,
+          "blood_pressure": 0,
+          "skin_thickness": 9,
+          "insulin": 16,
+          "bmi": 0,
+          "dpf": 0,
+          "age": 0
+        }
+      },
+      "TP": {
+        "meaning": "caught diabetic",
+        "n": 58,
+        "median": {
+          "pregnancies": 6.0,
+          "glucose": 158.0,
+          "blood_pressure": 76.0,
+          "skin_thickness": 34.0,
+          "insulin": 194.0,
+          "bmi": 35.2,
+          "dpf": 0.502,
+          "age": 38.5
+        },
+        "blanks": {
+          "pregnancies": 3,
+          "glucose": 3,
+          "blood_pressure": 5,
+          "skin_thickness": 24,
+          "insulin": 37,
+          "bmi": 6,
+          "dpf": 0,
+          "age": 0
+        }
+      },
+      "TN": {
+        "meaning": "correct negative",
+        "n": 161,
+        "median": {
+          "pregnancies": 2.0,
+          "glucose": 99.0,
+          "blood_pressure": 68.0,
+          "skin_thickness": 23.0,
+          "insulin": 88.0,
+          "bmi": 28.7,
+          "dpf": 0.318,
+          "age": 25.0
+        },
+        "blanks": {
+          "pregnancies": 2,
+          "glucose": 5,
+          "blood_pressure": 14,
+          "skin_thickness": 42,
+          "insulin": 82,
+          "bmi": 9,
+          "dpf": 0,
+          "age": 0
+        }
+      }
+    },
+    "run": {
+      "cut": "63/37",
+      "model": "RF",
+      "setting": "default"
+    }
+  },
+  "63/37 | RF | tuned": {
+    "f1": 0.5663,
+    "specificity": 0.8925,
+    "accuracy": 0.7474,
+    "balanced_accuracy": 0.6836,
+    "precision": 0.7015,
+    "recall": 0.4747,
+    "roc_auc": 0.8695,
+    "pr_auc": 0.7576,
+    "mcc": 0.4123,
+    "log_loss": 0.4475,
+    "tn": 166,
+    "fp": 20,
+    "fn": 52,
+    "tp": 47,
+    "settings": {
+      "n_estimators": 200,
+      "max_depth": 6,
+      "min_samples_leaf": 4,
+      "class_weight": null,
+      "random_state": 571,
+      "n_jobs": 1,
+      "grid_search": {
+        "cv_roc_auc": 0.8112,
+        "cv_balanced_accuracy": 0.7081
+      }
+    },
+    "importances": {
+      "glucose": {
+        "mean_drop_roc_auc": 0.1311,
+        "sd": 0.0162
+      },
+      "bmi": {
+        "mean_drop_roc_auc": 0.0483,
+        "sd": 0.0115
+      },
+      "age": {
+        "mean_drop_roc_auc": 0.0258,
+        "sd": 0.0078
+      },
+      "insulin": {
+        "mean_drop_roc_auc": 0.0043,
+        "sd": 0.0091
+      },
+      "skin_thickness": {
+        "mean_drop_roc_auc": 0.0042,
+        "sd": 0.0048
+      },
+      "dpf": {
+        "mean_drop_roc_auc": 0.0038,
+        "sd": 0.0063
+      },
+      "pregnancies": {
+        "mean_drop_roc_auc": 0.003,
+        "sd": 0.0065
+      },
+      "blood_pressure": {
+        "mean_drop_roc_auc": 0.0003,
+        "sd": 0.0031
+      }
+    },
+    "mistake_groups_masked": {
+      "FN": {
+        "meaning": "missed diabetic",
+        "n": 52,
+        "median": {
+          "pregnancies": 4.0,
+          "glucose": 119.0,
+          "blood_pressure": 74.0,
+          "skin_thickness": 32.0,
+          "insulin": 140.0,
+          "bmi": 32.65,
+          "dpf": 0.3345,
+          "age": 35.0
+        },
+        "blanks": {
+          "pregnancies": 0,
+          "glucose": 4,
+          "blood_pressure": 4,
+          "skin_thickness": 21,
+          "insulin": 35,
+          "bmi": 2,
+          "dpf": 0,
+          "age": 1
+        }
+      },
+      "FP": {
+        "meaning": "wrongly flagged",
+        "n": 20,
+        "median": {
+          "pregnancies": 6.0,
+          "glucose": 143.0,
+          "blood_pressure": 84.0,
+          "skin_thickness": 33.0,
+          "insulin": 358.5,
+          "bmi": 37.6,
+          "dpf": 0.5585,
+          "age": 38.5
+        },
+        "blanks": {
+          "pregnancies": 1,
+          "glucose": 1,
+          "blood_pressure": 0,
+          "skin_thickness": 8,
+          "insulin": 14,
+          "bmi": 1,
+          "dpf": 0,
+          "age": 0
+        }
+      },
+      "TP": {
+        "meaning": "caught diabetic",
+        "n": 47,
+        "median": {
+          "pregnancies": 6.0,
+          "glucose": 165.5,
+          "blood_pressure": 78.0,
+          "skin_thickness": 36.0,
+          "insulin": 207.0,
+          "bmi": 37.55,
+          "dpf": 0.575,
+          "age": 39.0
+        },
+        "blanks": {
+          "pregnancies": 4,
+          "glucose": 1,
+          "blood_pressure": 4,
+          "skin_thickness": 17,
+          "insulin": 26,
+          "bmi": 5,
+          "dpf": 0,
+          "age": 0
+        }
+      },
+      "TN": {
+        "meaning": "correct negative",
+        "n": 166,
+        "median": {
+          "pregnancies": 2.0,
+          "glucose": 99.0,
+          "blood_pressure": 68.0,
+          "skin_thickness": 23.0,
+          "insulin": 89.5,
+          "bmi": 28.85,
+          "dpf": 0.328,
+          "age": 25.0
+        },
+        "blanks": {
+          "pregnancies": 3,
+          "glucose": 5,
+          "blood_pressure": 14,
+          "skin_thickness": 43,
+          "insulin": 84,
+          "bmi": 8,
+          "dpf": 0,
+          "age": 0
+        }
+      }
+    },
+    "run": {
+      "cut": "63/37",
+      "model": "RF",
+      "setting": "tuned"
+    }
+  },
+  "63/37 | XGB | default": {
+    "f1": 0.6286,
+    "specificity": 0.8871,
+    "accuracy": 0.7719,
+    "balanced_accuracy": 0.7213,
+    "precision": 0.7237,
+    "recall": 0.5556,
+    "roc_auc": 0.8186,
+    "pr_auc": 0.7002,
+    "mcc": 0.4766,
+    "log_loss": 0.6413,
+    "tn": 165,
+    "fp": 21,
+    "fn": 44,
+    "tp": 55,
+    "settings": {
+      "n_estimators": "xgboost default",
+      "max_depth": "xgboost default",
+      "learning_rate": "xgboost default",
+      "scale_pos_weight": 1.0,
+      "eval_metric": "logloss",
+      "random_state": 571,
+      "n_jobs": 1,
+      "nthread": 1
+    },
+    "importances": {
+      "glucose": {
+        "mean_drop_roc_auc": 0.1635,
+        "sd": 0.0208
+      },
+      "bmi": {
+        "mean_drop_roc_auc": 0.0731,
+        "sd": 0.018
+      },
+      "age": {
+        "mean_drop_roc_auc": 0.0303,
+        "sd": 0.0089
+      },
+      "pregnancies": {
+        "mean_drop_roc_auc": 0.0188,
+        "sd": 0.0109
+      },
+      "dpf": {
+        "mean_drop_roc_auc": 0.0155,
+        "sd": 0.0074
+      },
+      "blood_pressure": {
+        "mean_drop_roc_auc": 0.0147,
+        "sd": 0.0089
+      },
+      "insulin": {
+        "mean_drop_roc_auc": 0.01,
+        "sd": 0.008
+      },
+      "skin_thickness": {
+        "mean_drop_roc_auc": 0.0051,
+        "sd": 0.0069
+      }
+    },
+    "mistake_groups_masked": {
+      "FN": {
+        "meaning": "missed diabetic",
+        "n": 44,
+        "median": {
+          "pregnancies": 4.0,
+          "glucose": 133.0,
+          "blood_pressure": 74.0,
+          "skin_thickness": 32.0,
+          "insulin": 146.0,
+          "bmi": 32.9,
+          "dpf": 0.339,
+          "age": 36.0
+        },
+        "blanks": {
+          "pregnancies": 0,
+          "glucose": 3,
+          "blood_pressure": 1,
+          "skin_thickness": 16,
+          "insulin": 25,
+          "bmi": 1,
+          "dpf": 0,
+          "age": 1
+        }
+      },
+      "FP": {
+        "meaning": "wrongly flagged",
+        "n": 21,
+        "median": {
+          "pregnancies": 6.0,
+          "glucose": 126.0,
+          "blood_pressure": 78.5,
+          "skin_thickness": 33.0,
+          "insulin": 137.5,
+          "bmi": 34.5,
+          "dpf": 0.427,
+          "age": 37.0
+        },
+        "blanks": {
+          "pregnancies": 0,
+          "glucose": 0,
+          "blood_pressure": 1,
+          "skin_thickness": 7,
+          "insulin": 15,
+          "bmi": 2,
+          "dpf": 0,
+          "age": 0
+        }
+      },
+      "TP": {
+        "meaning": "caught diabetic",
+        "n": 55,
+        "median": {
+          "pregnancies": 5.0,
+          "glucose": 158.0,
+          "blood_pressure": 77.0,
+          "skin_thickness": 35.0,
+          "insulin": 207.0,
+          "bmi": 34.7,
+          "dpf": 0.465,
+          "age": 38.0
+        },
+        "blanks": {
+          "pregnancies": 4,
+          "glucose": 2,
+          "blood_pressure": 7,
+          "skin_thickness": 22,
+          "insulin": 36,
+          "bmi": 6,
+          "dpf": 0,
+          "age": 0
+        }
+      },
+      "TN": {
+        "meaning": "correct negative",
+        "n": 165,
+        "median": {
+          "pregnancies": 2.0,
+          "glucose": 99.0,
+          "blood_pressure": 68.0,
+          "skin_thickness": 23.0,
+          "insulin": 89.5,
+          "bmi": 28.85,
+          "dpf": 0.34,
+          "age": 25.0
+        },
+        "blanks": {
+          "pregnancies": 4,
+          "glucose": 6,
+          "blood_pressure": 13,
+          "skin_thickness": 44,
+          "insulin": 83,
+          "bmi": 7,
+          "dpf": 0,
+          "age": 0
+        }
+      }
+    },
+    "run": {
+      "cut": "63/37",
+      "model": "XGB",
+      "setting": "default"
+    }
+  },
+  "63/37 | XGB | tuned": {
+    "f1": 0.6592,
+    "specificity": 0.8871,
+    "accuracy": 0.786,
+    "balanced_accuracy": 0.7415,
+    "precision": 0.7375,
+    "recall": 0.596,
+    "roc_auc": 0.8655,
+    "pr_auc": 0.7678,
+    "mcc": 0.5119,
+    "log_loss": 0.4363,
+    "tn": 165,
+    "fp": 21,
+    "fn": 40,
+    "tp": 59,
+    "settings": {
+      "n_estimators": 200,
+      "max_depth": 3,
+      "learning_rate": 0.05,
+      "scale_pos_weight": 1.0,
+      "eval_metric": "logloss",
+      "random_state": 571,
+      "n_jobs": 1,
+      "nthread": 1,
+      "grid_search": {
+        "cv_roc_auc": 0.7858,
+        "cv_balanced_accuracy": 0.7008
+      }
+    },
+    "importances": {
+      "glucose": {
+        "mean_drop_roc_auc": 0.1705,
+        "sd": 0.0192
+      },
+      "bmi": {
+        "mean_drop_roc_auc": 0.0783,
+        "sd": 0.0169
+      },
+      "age": {
+        "mean_drop_roc_auc": 0.0344,
+        "sd": 0.0069
+      },
+      "dpf": {
+        "mean_drop_roc_auc": 0.0183,
+        "sd": 0.0077
+      },
+      "pregnancies": {
+        "mean_drop_roc_auc": 0.0102,
+        "sd": 0.0068
+      },
+      "insulin": {
+        "mean_drop_roc_auc": 0.0078,
+        "sd": 0.0063
+      },
+      "skin_thickness": {
+        "mean_drop_roc_auc": 0.0072,
+        "sd": 0.0043
+      },
+      "blood_pressure": {
+        "mean_drop_roc_auc": -0.0018,
+        "sd": 0.0037
+      }
+    },
+    "mistake_groups_masked": {
+      "FN": {
+        "meaning": "missed diabetic",
+        "n": 40,
+        "median": {
+          "pregnancies": 4.0,
+          "glucose": 122.5,
+          "blood_pressure": 74.0,
+          "skin_thickness": 32.0,
+          "insulin": 157.5,
+          "bmi": 32.0,
+          "dpf": 0.33,
+          "age": 38.0
+        },
+        "blanks": {
+          "pregnancies": 1,
+          "glucose": 2,
+          "blood_pressure": 1,
+          "skin_thickness": 15,
+          "insulin": 24,
+          "bmi": 1,
+          "dpf": 0,
+          "age": 1
+        }
+      },
+      "FP": {
+        "meaning": "wrongly flagged",
+        "n": 21,
+        "median": {
+          "pregnancies": 6.0,
+          "glucose": 128.0,
+          "blood_pressure": 84.0,
+          "skin_thickness": 33.0,
+          "insulin": 155.0,
+          "bmi": 33.5,
+          "dpf": 0.488,
+          "age": 34.0
+        },
+        "blanks": {
+          "pregnancies": 0,
+          "glucose": 2,
+          "blood_pressure": 1,
+          "skin_thickness": 8,
+          "insulin": 14,
+          "bmi": 1,
+          "dpf": 0,
+          "age": 0
+        }
+      },
+      "TP": {
+        "meaning": "caught diabetic",
+        "n": 59,
+        "median": {
+          "pregnancies": 5.0,
+          "glucose": 156.5,
+          "blood_pressure": 77.0,
+          "skin_thickness": 35.0,
+          "insulin": 185.0,
+          "bmi": 36.3,
+          "dpf": 0.539,
+          "age": 38.0
+        },
+        "blanks": {
+          "pregnancies": 3,
+          "glucose": 3,
+          "blood_pressure": 7,
+          "skin_thickness": 23,
+          "insulin": 37,
+          "bmi": 6,
+          "dpf": 0,
+          "age": 0
+        }
+      },
+      "TN": {
+        "meaning": "correct negative",
+        "n": 165,
+        "median": {
+          "pregnancies": 2.0,
+          "glucose": 99.0,
+          "blood_pressure": 68.0,
+          "skin_thickness": 23.0,
+          "insulin": 89.0,
+          "bmi": 28.8,
+          "dpf": 0.332,
+          "age": 25.0
+        },
+        "blanks": {
+          "pregnancies": 4,
+          "glucose": 4,
+          "blood_pressure": 13,
+          "skin_thickness": 43,
+          "insulin": 84,
+          "bmi": 8,
+          "dpf": 0,
+          "age": 0
+        }
+      }
+    },
+    "run": {
+      "cut": "63/37",
+      "model": "XGB",
+      "setting": "tuned"
+    }
+  },
+  "study": {
+    "data": "MLNN_assignment_data_2026A.xlsx",
+    "seed": 571,
+    "rows_raw": 776,
+    "rows_after_exact_repeat_drop": 768,
+    "duplicates": "exact repeats of the stored Excel rows, dropped before tidying the cells",
+    "cuts_test_share": {
+      "79/21": 0.21,
+      "63/37": 0.37
+    },
+    "curve_check_share_of_training": 0.15,
+    "pipeline": [
+      "zeros in glucose, blood_pressure, skin_thickness, insulin, bmi -> blank",
+      "age outside 18-100 -> blank",
+      "missingness flags (KNNImputer add_indicator)",
+      "KNNImputer(n_neighbors=7, weights='uniform')",
+      "MinMaxScaler"
+    ],
+    "tuning": {
+      "cv": "StratifiedKFold(5, shuffle, seed 571)",
+      "refit": "roc_auc",
+      "grids": {
+        "RF": {
+          "n_estimators": [
+            200,
+            500
+          ],
+          "max_depth": [
+            null,
+            6
+          ],
+          "min_samples_leaf": [
+            1,
+            4
+          ]
+        },
+        "XGB": {
+          "n_estimators": [
+            200,
+            400
+          ],
+          "max_depth": [
+            3,
+            5
+          ],
+          "learning_rate": [
+            0.05,
+            0.1
+          ]
+        }
+      }
+    },
+    "fixed_weights": "RF class_weight=None, XGB scale_pos_weight=1, KNN weights='uniform'",
+    "threads": "n_jobs=1 everywhere, XGB nthread=1, BLAS/OpenMP threads=1",
+    "threshold": 0.5,
+    "importance": "permutation on test rows, ROC-AUC, 30 repeats",
+    "mistake_groups": "medians of masked readings (blanked, not imputed) per confusion group"
+  }
+}
